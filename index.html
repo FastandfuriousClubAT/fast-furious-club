@@ -1590,7 +1590,7 @@ ffcSupabase.auth.onAuthStateChange((event,session)=>{
    const desc=document.createElement("p");desc.className="ffc-trip-description";desc.style.whiteSpace="pre-line";desc.textContent=t["description_"+l]||t.description_de||"";
    const date=document.createElement("div");date.className="ffc-trip-meta";date.textContent=safeDate(t.departure_date,l);
    const departure=document.createElement("div");departure.className="ffc-trip-meta";departure.textContent=(l==="de"?"Abfahrt: ":l==="uk"?"Виїзд: ":"Odjezd: ")+(t.departure_time||"12:00").slice(0,5)+" · Wien Hauptbahnhof";
-   const ret=document.createElement("div");ret.className="ffc-trip-meta";if(t.return_date){const returnDate=safeDate(t.return_date,l);const lateText=l==="de"?", spätabends":l==="uk"?", пізно ввечері":", pozdě večer";ret.textContent=(l==="de"?"Rückkehr nach Wien: ":l==="uk"?"Повернення до Відня: ":"Návrat do Vídně: ")+returnDate+lateText;}else{ret.hidden=true;}
+   const ret=document.createElement("div");ret.className="ffc-trip-meta";if(t.return_date){const returnDate=safeDate(t.return_date,l);const lateText=l==="de"?" · Rückkehr spät am Abend":l==="uk"?" · повернення пізно ввечері":" · návrat pozdě večer";ret.textContent=(l==="de"?"Rückkehr nach Wien: ":l==="uk"?"Повернення до Відня: ":"Návrat do Vídně: ")+returnDate+lateText;}else{ret.hidden=true;}
    const included=document.createElement("div");included.className="ffc-trip-included";included.textContent=c.included;
    const drinks=document.createElement("p");drinks.className="ffc-trip-drinks";drinks.textContent=c.drinks;
    const foot=document.createElement("div");foot.className="cardfoot ffc-trip-foot";
