@@ -1590,7 +1590,7 @@ ffcSupabase.auth.onAuthStateChange((event,session)=>{
    const desc=document.createElement("p");desc.className="ffc-trip-description";desc.style.whiteSpace="pre-line";desc.textContent=t["description_"+l]||t.description_de||"";
    const date=document.createElement("div");date.className="ffc-trip-meta";date.textContent=safeDate(t.departure_date,l);
    const departure=document.createElement("div");departure.className="ffc-trip-meta";departure.textContent=(l==="de"?"Abfahrt: ":l==="uk"?"Виїзд: ":"Odjezd: ")+(t.departure_time||"12:00").slice(0,5)+" · Wien Hauptbahnhof";
-   const ret=document.createElement("div");ret.className="ffc-trip-meta";ret.textContent=l==="de"?"Rückkehr nach Wien am 31.01. spätabends":l==="uk"?"Повернення до Відня 31 січня пізно ввечері":"Návrat do Vídně 31. 1. pozdě večer";
+   const ret=document.createElement("div");ret.className="ffc-trip-meta";if(t.return_date){const returnDate=safeDate(t.return_date,l);ret.textContent=(l==="de"?"Rückkehr nach Wien: ":l==="uk"?"Повернення до Відня: ":"Návrat do Vídně: ")+returnDate;}else{ret.hidden=true;}
    const included=document.createElement("div");included.className="ffc-trip-included";included.textContent=c.included;
    const drinks=document.createElement("p");drinks.className="ffc-trip-drinks";drinks.textContent=c.drinks;
    const foot=document.createElement("div");foot.className="cardfoot ffc-trip-foot";
@@ -1631,7 +1631,7 @@ ffcSupabase.auth.onAuthStateChange((event,session)=>{
  }
  async function load(){
   const c=copy[langNow()]||copy.de;const loading=document.getElementById("publishedTripsLoading");if(loading)loading.textContent=c.loading;
-  const {data,error}=await db.from("trips").select("id,title_de,title_cz,title_uk,description_de,description_cz,description_uk,destination,departure_date,departure_time,price,currency,booking_url,image_url").eq("published",true).order("departure_date",{ascending:true,nullsFirst:false});
+  const {data,error}=await db.from("trips").select("id,title_de,title_cz,title_uk,description_de,description_cz,description_uk,destination,departure_date,return_date,departure_time,price,currency,booking_url,image_url").eq("published",true).order("departure_date",{ascending:true,nullsFirst:false});
   if(error){console.error("FFC published trips failed",error);list.textContent="";return;}render(data||[]);
  }
  load();document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setTimeout(load,0)));
