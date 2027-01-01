@@ -1583,14 +1583,14 @@ ffcSupabase.auth.onAuthStateChange((event,session)=>{
   for(const t of rows){
    const card=document.createElement("article");card.className="card ffc-trip-card";
    const media=document.createElement("div");media.className="ffc-trip-photo";
-   const img=document.createElement("img");img.src=t.image_url||"https://www.strassederkaiserundkoenige.com/wp-content/uploads/2023/05/Soproncvisithungary-scaled.jpg";img.alt=l==="de"?"Weihnachtsmarkt auf dem Prager Altstädter Ring":l==="uk"?"Різдвяний ярмарок на Староміській площі Праги":"Vánoční trhy na Staroměstském náměstí v Praze";img.loading="eager";media.append(img);
+   const img=document.createElement("img");img.src=t.image_url||"https://www.strassederkaiserundkoenige.com/wp-content/uploads/2023/05/Soproncvisithungary-scaled.jpg";img.alt=t["title_"+l]||t.title_de||t.destination;img.loading="eager";media.append(img);
    const body=document.createElement("div");body.className="cardbody ffc-trip-body";
-   const tag=document.createElement("span");tag.className="tag";tag.textContent=l==="de"?"2-tägige Adventreise":l==="uk"?"Дводенна різдвяна подорож":"Dvoudenní adventní výlet";
+   const tag=document.createElement("span");tag.className="tag";tag.textContent=l==="de"?"Reiseangebot":l==="uk"?"Пропозиція подорожі":"Nabídka zájezdu";
    const title=document.createElement("h3");title.textContent=t["title_"+l]||t.title_de||t.destination;
    const desc=document.createElement("p");desc.className="ffc-trip-description";desc.style.whiteSpace="pre-line";desc.textContent=t["description_"+l]||t.description_de||"";
    const date=document.createElement("div");date.className="ffc-trip-meta";date.textContent=safeDate(t.departure_date,l);
-   const departure=document.createElement("div");departure.className="ffc-trip-meta";departure.textContent=c.departure;
-   const ret=document.createElement("div");ret.className="ffc-trip-meta";ret.textContent=c.return;
+   const departure=document.createElement("div");departure.className="ffc-trip-meta";departure.textContent=(l==="de"?"Abfahrt: ":l==="uk"?"Виїзд: ":"Odjezd: ")+(t.departure_time||"12:00").slice(0,5)+" · Wien Hauptbahnhof";
+   const ret=document.createElement("div");ret.className="ffc-trip-meta";ret.textContent=l==="de"?"Rückkehr nach Wien am 31.01. spätabends":l==="uk"?"Повернення до Відня 31 січня пізно ввечері":"Návrat do Vídně 31. 1. pozdě večer";
    const included=document.createElement("div");included.className="ffc-trip-included";included.textContent=c.included;
    const drinks=document.createElement("p");drinks.className="ffc-trip-drinks";drinks.textContent=c.drinks;
    const foot=document.createElement("div");foot.className="cardfoot ffc-trip-foot";
@@ -1615,7 +1615,7 @@ ffcSupabase.auth.onAuthStateChange((event,session)=>{
     try{
      const {data:userData}=await db.auth.getUser();const user=userData?.user||null;
      const persons=Number(count.value),unitPrice=t.price==null?null:Number(t.price);
-     const payload={inquiry_type:"trip",customer_name:nm.input.value.trim(),customer_email:em.input.value.trim(),customer_phone:ph.input.value.trim(),user_id:user?.id||null,details:{trip_id:t.id,destination:t.destination,departure_date:t.departure_date,departure_time:"12:00",departure_location:"Wien Hauptbahnhof",return_time:"20:00 approx.",persons,unit_price:unitPrice,total_price:unitPrice===null?null:unitPrice*persons,currency:t.currency||"EUR",language:l}};
+     const payload={inquiry_type:"trip",customer_name:nm.input.value.trim(),customer_email:em.input.value.trim(),customer_phone:ph.input.value.trim(),user_id:user?.id||null,details:{trip_id:t.id,destination:t.destination,departure_date:t.departure_date,departure_time:t.departure_time||"12:00",departure_location:"Wien Hauptbahnhof",return_time:"late evening",persons,unit_price:unitPrice,total_price:unitPrice===null?null:unitPrice*persons,currency:t.currency||"EUR",language:l}};
      const {error}=await db.from("inquiries").insert(payload);if(error)throw error;
      let emailSent=false,emailErrorMessage='';
      try{
@@ -1626,7 +1626,7 @@ ffcSupabase.auth.onAuthStateChange((event,session)=>{
     }catch(error){console.error("FFC trip booking failed",error);msg.textContent=c.error;msg.classList.remove("success");}
     finally{send.disabled=false;send.textContent=c.send;}
    });
-   body.append(tag,title,desc,date,departure,ret,included,drinks,foot,form);card.append(media,body);list.append(card);
+   body.append(tag,title,desc,date,departure,ret,foot,form);card.append(media,body);list.append(card);
   }
  }
  async function load(){
