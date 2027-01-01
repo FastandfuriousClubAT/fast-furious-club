@@ -730,7 +730,7 @@ main{padding-top:26px}
   <div class="formgrid">
    <div class="field"><label for="memberFirstName" data-t="memberFirstName">Jméno</label><input id="memberFirstName" name="first_name" autocomplete="given-name" placeholder="Jméno" minlength="1" maxlength="60" required></div>
    <div class="field"><label for="memberLastName" data-t="memberLastName">Příjmení</label><input id="memberLastName" name="last_name" autocomplete="family-name" placeholder="Příjmení" minlength="1" maxlength="60" required></div>
-   <div class="field"><label for="memberPhone" data-t="memberPhone">Telefon</label><input id="memberPhone" name="phone" type="tel" autocomplete="tel" placeholder="+43..." minlength="6" maxlength="30" required></div>
+   <div class="field"><label for="memberPhone" data-t="memberPhone">Telefon</label><input id="memberPhone" name="phone" type="tel" autocomplete="tel" placeholder="+43..." pattern="\\+[1-9][0-9]{7,14}" title="Bitte mit internationaler Vorwahl eingeben, z. B. +436991234567." minlength="8" maxlength="16" required></div>
    <div class="field full"><label for="memberEmail" data-t="memberEmail">E-mail</label><input id="memberEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></div>
    <div class="field full" id="memberPasswordField"><label for="memberPassword" data-t="memberPassword">Heslo</label><input id="memberPassword" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></div>
    <div class="field full"><button class="btn dark" id="memberRegister" type="submit" data-t="memberRegister">Zaregistrovat se</button></div>
@@ -751,7 +751,7 @@ main{padding-top:26px}
 <div class="field full" id="airportFixedPriceCard" hidden aria-live="polite" style="margin:8px 0 18px;padding:18px 20px;border:2px solid #c9953c;border-radius:16px;background:linear-gradient(135deg,#fff5dc 0%,#fffdf8 58%,#f8ead0 100%);text-align:center;box-shadow:0 8px 24px #8a5b201c"><div id="airportFixedPriceLabel" style="font-size:14px;font-weight:800;color:#59451f">Pevná cena za celé vozidlo</div><strong id="airportFixedPriceValue" style="display:block;font-family:Impact,'Arial Black',system-ui,sans-serif;font-size:clamp(40px,8vw,60px);font-style:italic;font-weight:900;letter-spacing:.025em;line-height:1.12;color:#a96f1d;margin:7px 0;text-shadow:0 1px 0 #fff8e8">— €</strong><div style="font-size:10px;font-weight:600;letter-spacing:.035em;color:#756044;margin:0 0 5px">inklusive aller gesetzlichen Abgaben</div><div id="airportFixedPriceNote" style="font-size:13px;color:#59451f">Celý vůz · jedna cesta</div></div>
 <input type="hidden" id="airportFixedPrice" name="airportFixedPrice" value=""><input type="hidden" id="airportOrderStatus" name="airportOrderStatus" value="quote">
 <div class="field"><label for="airportName" data-t="contactName">Jméno</label><input id="airportName" required></div>
-<div class="field"><label for="airportPhone" data-t="contactPhone">Telefon</label><input id="airportPhone" type="tel"></div>
+<div class="field"><label for="airportPhone" data-t="contactPhone">Telefon</label><input id="airportPhone" type="tel" placeholder="+43..." pattern="\\+[1-9][0-9]{7,14}" title="Bitte mit internationaler Vorwahl eingeben, z. B. +436991234567."></div>
 <div class="field"><label for="airportEmail" data-t="contactEmail">E-mail</label><input id="airportEmail" type="email"></div>
 <div class="field full"><button class="btn dark" type="submit" data-t="airportSend">Poptat transfer</button><div class="notice" id="airportNotice" role="status"></div></div></div></form></section>
 <section class="panel" id="rideRequest"><h2 data-t="rideTitle">Poptat jízdu</h2><p class="sub" data-t="rideIntro">Nezávazná poptávka přepravy.</p><form id="rideForm"><div class="formgrid">
@@ -761,7 +761,7 @@ main{padding-top:26px}
 <div class="field"><label for="rideTo" data-t="rideTo">Kam</label><input id="rideTo" required></div>
 <div class="field"><label for="ridePeople" data-t="ridePeople">Počet osob</label><select id="ridePeople" required><option value="">Vyber…</option><option value="1-4">1–4</option><option value="5-8">5–8</option><option value="9-20">9–20</option><option value="20+">20+</option></select></div>
 <div class="field"><label for="rideName" data-t="contactName">Jméno</label><input id="rideName" required></div>
-<div class="field"><label for="ridePhone" data-t="contactPhone">Telefon</label><input id="ridePhone" type="tel"></div>
+<div class="field"><label for="ridePhone" data-t="contactPhone">Telefon</label><input id="ridePhone" type="tel" placeholder="+43..." pattern="\\+[1-9][0-9]{7,14}" title="Bitte mit internationaler Vorwahl eingeben, z. B. +436991234567."></div>
 <div class="field"><label for="rideEmail" data-t="contactEmail">E-mail</label><input id="rideEmail" type="email"></div>
 <div class="field full"><button class="btn dark" type="submit" data-t="rideSend">Odeslat poptávku</button><div class="notice" id="rideNotice" role="status"></div></div></div></form></section>
 <section class="panel" id="request"><h2 data-t="formTitle">Sestavit výlet na přání</h2><p class="sub" data-t="formSub">Vyplň základní představu. Poptávku uložíme a odešleme e-mailem.</p><form id="tripForm"><div class="formgrid">
